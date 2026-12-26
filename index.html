@@ -147,32 +147,64 @@
     outline-offset: 2px;
   }
 
-  .fab-reserve {
-    width: 60px;
-    height: 60px;
-    background: var(--red);
-    font-size: 13px;
-    border: 2px solid rgba(255, 255, 255, 0.22);
-  }
-
   .fab-phone {
-    width: 50px;
-    height: 50px;
+    width: 52px;
+    height: 52px;
     background: var(--ink);
     font-size: 11px;
   }
 
   .fab-sms {
-    width: 50px;
-    height: 50px;
+    width: 52px;
+    height: 52px;
     background: var(--gray-deep);
     font-size: 11px;
   }
 
-  /* 데스크톱: 600px 컬럼 바로 바깥 좌측에 붙임 */
+  /* ── 우측 하단 고정 문의 배지 (방문예약 접수) ── */
+  .fab-inquiry {
+    position: fixed;
+    right: 16px;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    z-index: 999;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #D91E12 0%, #C6160A 48%, #B81105 100%);
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+
+  .fab-inquiry:active {
+    transform: scale(0.93);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.26);
+  }
+
+  .fab-inquiry:focus-visible {
+    outline: 3px solid rgba(198, 22, 10, 0.45);
+    outline-offset: 2px;
+  }
+
+  /* 데스크톱: 600px 컬럼 바로 바깥 좌·우 가장자리에 붙임 */
   @media (min-width: 780px) {
     .fab-stack {
       left: calc(50% - 372px);
+    }
+    .fab-inquiry {
+      right: calc(50% - 372px);
     }
   }
 
@@ -249,16 +281,11 @@
 </head>
 <body>
 
-<!-- 좌측 고정 플로팅 버튼: 접수창(방문예약) · 전화 · 문자 -->
+<!-- 우측 하단 고정 문의 배지: 방문예약 접수창 -->
+<a class="fab-inquiry" href="https://docs.google.com/forms/d/e/1FAIpQLSecyxTD7YE5dJBsgNVl9c83allhBZRaLeO7ClTvic5pauKaBg/viewform" target="_blank" rel="noopener" aria-label="방문예약 문의 접수창">문의</a>
+
+<!-- 좌측 고정 플로팅 버튼: 전화 · 문자 -->
 <nav class="fab-stack" aria-label="빠른 연결">
-  <a class="fab fab-reserve" href="https://docs.google.com/forms/d/e/1FAIpQLSecyxTD7YE5dJBsgNVl9c83allhBZRaLeO7ClTvic5pauKaBg/viewform" target="_blank" rel="noopener" aria-label="방문예약 접수창">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/>
-      <path d="M8 3v4M16 3v4M3.5 10h17"/>
-      <path d="M8.6 15.2l2.2 2.2 4.6-4.6"/>
-    </svg>
-    <span>방문<br>예약</span>
-  </a>
   <a class="fab fab-phone" href="tel:1899-4571" aria-label="전화 연결 1899-4571">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/>
